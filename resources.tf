@@ -1,18 +1,18 @@
 resource "aws_lb_target_group" "blue" {
-  name     = "cmtr-5bf61784-blue-tg"
+  name     = local.blue_tg
   port     = 80
   protocol = "HTTP"
   vpc_id   = data.aws_vpc.main.id
 }
 
 resource "aws_lb_target_group" "green" {
-  name     = "cmtr-5bf61784-green-tg"
+  name     = local.green_tg
   port     = 80
   protocol = "HTTP"
   vpc_id   = data.aws_vpc.main.id
 }
 resource "aws_lb" "main" {
-  name               = "cmtr-5bf61784-lb"
+  name               = local.lb_name
   load_balancer_type = "application"
   subnets            = data.aws_subnets.public.ids
   security_groups    = [data.aws_security_group.lb.id]

@@ -12,3 +12,7 @@ variable "green_weight" {
   description = "Traffic weight for Green environment"
   default     = 0
 }
+variable "prefix" {
+  type        = string
+  description = "Project prefix for naming resources"
+}
